@@ -9,6 +9,7 @@ import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.Iterator;
 import java.util.Map;
 
@@ -52,7 +53,7 @@ public class AliYunSignature {
             Mac mac = Mac.getInstance("HmacSHA1");
             mac.init(new SecretKeySpec(StrUtil.format("{}&", accessKeySecret).getBytes(StandardCharsets.UTF_8), "HmacSHA1"));
             byte[] signData = mac.doFinal(stringToSign.getBytes(StandardCharsets.UTF_8));
-            String sign = new sun.misc.BASE64Encoder().encode(signData);
+            String sign = Base64.getEncoder().encodeToString(signData);
             // 最终构建的签名数据
             String signature = specialUrlEncode(sign);
             JSONObject jsonObject = new JSONObject();
