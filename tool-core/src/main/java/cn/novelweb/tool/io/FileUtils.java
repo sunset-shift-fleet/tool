@@ -6,7 +6,7 @@ import org.apache.commons.lang.StringUtils;
 
 import java.io.*;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 
 /**
  * <p>文件工具类</p>
@@ -24,7 +24,7 @@ public class FileUtils {
      */
     public static byte[] toByteArray(String filePath) {
         try {
-            return Files.readAllBytes(Paths.get(filePath));
+            return Files.readAllBytes(Path.of(filePath));
         } catch (IOException e) {
             e.printStackTrace();
             return null;

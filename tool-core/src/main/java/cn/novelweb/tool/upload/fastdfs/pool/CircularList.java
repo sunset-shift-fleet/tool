@@ -1,5 +1,6 @@
 package cn.novelweb.tool.upload.fastdfs.pool;
 
+import java.io.Serial;
 import java.util.ArrayList;
 
 /**
@@ -10,6 +11,7 @@ import java.util.ArrayList;
  * @author LiZW
  **/
 public class CircularList<E> extends ArrayList<E> {
+    @Serial
     private static final long serialVersionUID = 1L;
     private int index = -1;
 
