@@ -32,7 +32,6 @@
             <groupId>net.sourceforge.nekohtml</groupId>
             <artifactId>nekohtml</artifactId>
             <exclusions>
-                <!-- Java 17 has javax.xml.datatype itself; xml-apis 1.4.01 breaks Hutool class scanning -->
                 <exclusion>
                     <groupId>xml-apis</groupId>
                     <artifactId>xml-apis</artifactId>
