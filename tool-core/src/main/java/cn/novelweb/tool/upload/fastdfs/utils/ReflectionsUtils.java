@@ -40,10 +40,10 @@ public class ReflectionsUtils {
     private static RuntimeException convertReflectionExceptionToUnchecked(Throwable e) {
         if (e instanceof IllegalAccessException || e instanceof IllegalArgumentException || e instanceof NoSuchMethodException) {
             return new IllegalArgumentException(e);
-        } else if (e instanceof InvocationTargetException exception1) {
-            return new RuntimeException(exception1.getTargetException());
-        } else if (e instanceof RuntimeException exception) {
-            return exception;
+        } else if (e instanceof InvocationTargetException) {
+            return new RuntimeException(((InvocationTargetException) e).getTargetException());
+        } else if (e instanceof RuntimeException) {
+            return (RuntimeException) e;
         }
         return new RuntimeException(e);
     }
@@ -318,10 +318,10 @@ public class ReflectionsUtils {
         }
 
         if (!(params[index] instanceof Class)) {
-            if (params[index] instanceof ParameterizedType parameterizedType) {
-                Type type = parameterizedType.getRawType();
-                if (type instanceof Class class1) {
-                    return class1;
+            if (params[index] instanceof ParameterizedType) {
+                Type type = ((ParameterizedType) params[index]).getRawType();
+                if (type instanceof Class) {
+                    return (Class) type;
                 }
             }
             Log.debug(clazz.getSimpleName() + "没有设置超泛型参数的实际类");

@@ -8,7 +8,6 @@ import lombok.NoArgsConstructor;
 import org.springframework.lang.Nullable;
 import org.springframework.util.ObjectUtils;
 
-import java.io.Serial;
 import java.io.Serializable;
 import java.util.Optional;
 
@@ -23,7 +22,6 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Result<T> implements Serializable {
 
-    @Serial
     private static final long serialVersionUID = 1L;
 
     @ApiModelProperty(value = "状态码")

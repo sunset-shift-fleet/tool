@@ -57,8 +57,8 @@ public class IniFileReader {
             return null;
         }
 
-        if (obj instanceof String string) {
-            return string;
+        if (obj instanceof String) {
+            return (String) obj;
         }
 
         return (String) ((ArrayList) obj).get(0);
@@ -92,9 +92,9 @@ public class IniFileReader {
             return null;
         }
 
-        if (obj instanceof String string) {
+        if (obj instanceof String) {
             values = new String[1];
-            values[0] = string;
+            values[0] = (String) obj;
             return values;
         }
 
